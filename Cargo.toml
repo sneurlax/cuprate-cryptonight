@@ -1,14 +1,22 @@
 [package]
-name = "cuprate-cryptonight"
+name = "cuprate-cryptonight-mirror"
 version = "0.1.0"
 edition = "2021"
-description = "A wrapper around Monero's CryptoNight hash function."
+rust-version = "1.85"
+description = "A wrapper around Monero's CryptoNight hash function.  Mirror of cuprate-cryptonight from https://github.com/Cuprate/cuprate for downstream crate-publishing purposes until Cuprate publishes it; use the Cuprate crate once it is available."
 license = "MIT"
 authors = ["dimalinux", "Boog900", "The Monero Project"]
-repository = "https://github.com/Cuprate/cuprate/tree/main/cryptonight"
+repository = "https://github.com/ManyMath/cuprate-cryptonight-mirror"
+homepage = "https://github.com/ManyMath/cuprate-cryptonight-mirror"
+readme = "README.md"
+keywords = ["monero", "cryptonight", "cuprate", "hash"]
+categories = ["cryptography::cryptocurrencies"]
+
+[lib]
+name = "cuprate_cryptonight"
 
 [dependencies]
-thiserror = { workspace = true }
+thiserror = { version = "1", default-features = false }
 sha3 = "0.10.8"
 groestl = "0.10.1"
 skein = "0.1.0"
@@ -18,7 +26,4 @@ digest = "0.10.7"
 seq-macro = "0.3.5"
 
 [dev-dependencies]
-hex = { workspace = true, features = ["std"] }
-
-[lints]
-workspace = true
+hex = { version = "0.4", default-features = false, features = ["std"] }
